@@ -6,36 +6,7 @@ This document shows the translation status of each locale file in the repository
 
 ### ![en_US](https://img.shields.io/badge/en__US-%E2%88%9A-brightgreen)
 
-### ![ca__ES](https://img.shields.io/badge/ca__ES-97.90%25-yellow)
-
-<details>
-<summary>Missing keys in ca_ES.axaml</summary>
-
-- Text.Apply.CommitChanges
-- Text.Apply.CommitChanges.Tip
-- Text.BranchCM.Pin
-- Text.BranchCM.Unpin
-- Text.BranchCM.UnsetUpstream
-- Text.DeleteBranch.DeleteAttachedWorktree
-- Text.EditApiKey
-- Text.EditApiKey.ApiKey
-- Text.EditApiKey.EnvironmentVariable
-- Text.EditApiKey.InvalidStorage
-- Text.EditApiKey.Server
-- Text.EditApiKey.Storage
-- Text.GotoLine
-- Text.GotoLine.Range
-- Text.InProgress.Am
-- Text.Preferences.General.CheckRepositoryStatusOnWelcome
-- Text.Repository.FocusOnCurrentBranch
-- Text.Repository.PinnedBranches
-- Text.Repository.Search.Back
-- Text.Welcome.RefreshStatus
-- Text.Welcome.ToggleStatusCheck
-- Text.WorkingCopy.IssueLinks
-- Text.WorkingCopy.NoIssueLinksFound
-
-</details>
+### ![ca__ES](https://img.shields.io/badge/ca__ES-%E2%88%9A-brightgreen)
 
 ### ![de__DE](https://img.shields.io/badge/de__DE-91.87%25-yellow)
 
