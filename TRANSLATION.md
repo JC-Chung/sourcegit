@@ -236,25 +236,7 @@ This document shows the translation status of each locale file in the repository
 
 </details>
 
-### ![es__ES](https://img.shields.io/badge/es__ES-98.90%25-yellow)
-
-<details>
-<summary>Missing keys in es_ES.axaml</summary>
-
-- Text.BranchCM.Pin
-- Text.BranchCM.Unpin
-- Text.BranchCM.UnsetUpstream
-- Text.GotoLine
-- Text.GotoLine.Range
-- Text.Preferences.General.CheckRepositoryStatusOnWelcome
-- Text.Repository.PinnedBranches
-- Text.Repository.Search.Back
-- Text.Welcome.RefreshStatus
-- Text.Welcome.ToggleStatusCheck
-- Text.WorkingCopy.IssueLinks
-- Text.WorkingCopy.NoIssueLinksFound
-
-</details>
+### ![es__ES](https://img.shields.io/badge/es__ES-%E2%88%9A-brightgreen)
 
 ### ![fr__FR](https://img.shields.io/badge/fr__FR-87.76%25-yellow)
 
