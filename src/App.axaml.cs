@@ -241,6 +241,10 @@ namespace SourceGit
         {
             AvaloniaXamlLoader.Load(this);
 
+#if DEBUG
+            this.AttachDeveloperTools();
+#endif
+
             var pref = ViewModels.Preferences.Instance;
             SetLocale(pref.Locale);
             SetTheme(pref.Theme, pref.ThemeOverrides);
