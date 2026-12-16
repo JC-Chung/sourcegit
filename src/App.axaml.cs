@@ -25,29 +25,51 @@ namespace SourceGit
         {
             Native.OS.SetupBasicDirectories();
 
+            // ===== 新增：記錄啟動 =====
+            Native.OS.LogMessage($"=== App started. Version: {System.Reflection.Assembly.GetExecutingAssembly().GetName().Version}, Args: [{string.Join(" ", args)}] ===");
+
             AppDomain.CurrentDomain.UnhandledException += (_, e) =>
             {
                 Native.OS.LogException(e.ExceptionObject as Exception);
             };
 
+            // ===== 修改：被吞掉的 task 例外也寫 log =====
             TaskScheduler.UnobservedTaskException += (_, e) =>
             {
+                Native.OS.LogMessage($"UnobservedTaskException: {e.Exception}");
                 e.SetObserved();
+            };
+
+            // ===== 新增：捕捉所有 process 正常終止 =====
+            AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+            {
+                Native.OS.LogMessage($"=== ProcessExit. ExitCode: {Environment.ExitCode} ===");
             };
 
             try
             {
                 if (TryLaunchAsRebaseTodoEditor(args, out int exitTodo))
+                {
+                    Native.OS.LogMessage($"Exit as rebase-todo-editor, code={exitTodo}");   // 新增
                     Environment.Exit(exitTodo);
+                }
                 else if (TryLaunchAsRebaseMessageEditor(args, out int exitMessage))
+                {
+                    Native.OS.LogMessage($"Exit as rebase-message-editor, code={exitMessage}");   // 新增
                     Environment.Exit(exitMessage);
+                }
                 else
+                {
                     BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+                }
             }
             catch (Exception ex)
             {
                 Native.OS.LogException(ex);
             }
+
+            // ===== 新增：Main 正常返回（StartWithClassicDesktopLifetime 結束）=====
+            Native.OS.LogMessage("=== Main returned ===");
         }
 
         public static AppBuilder BuildAvaloniaApp()
@@ -229,6 +251,9 @@ namespace SourceGit
 
         public static void Quit(int exitCode)
         {
+            // ===== 新增：記錄是誰觸發退出（含呼叫堆疊）=====
+            Native.OS.LogMessage($"App.Quit({exitCode}) called", withStackTrace: true);
+
             if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
                 desktop.Shutdown(exitCode);
             else
@@ -479,6 +504,7 @@ namespace SourceGit
                 }
 
                 _ipcChannel.SendToFirstInstance(arg);
+                Native.OS.LogMessage("Exit: not first instance, forwarded args to first instance.");   // 新增
                 Environment.Exit(0);
                 return;
             }
@@ -515,13 +541,15 @@ namespace SourceGit
             {
                 desktop.ShutdownRequested += (_, e) =>
                 {
+                    Native.OS.LogMessage("ShutdownRequested (cancelled, will Quit(0))");   // 新增
                     e.Cancel = true;
                     Dispatcher.UIThread.Post(() => Quit(0));
                 };
             }
 
-            desktop.Exit += (_, _) =>
+            desktop.Exit += (_, e) =>
             {
+                Native.OS.LogMessage($"desktop.Exit, ApplicationExitCode={e.ApplicationExitCode}");   // 新增
                 _ipcChannel?.Dispose();
                 _ipcChannel = null;
             };

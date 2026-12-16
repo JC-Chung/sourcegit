@@ -325,6 +325,7 @@ namespace SourceGit.ViewModels
                 }
                 else
                 {
+                    Native.OS.LogMessage("CloseTab: last page is not a repository, quitting.");   // 新增
                     App.Quit(0);
                 }
 

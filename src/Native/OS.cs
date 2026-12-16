@@ -217,6 +217,36 @@ namespace SourceGit.Native
             writer.Flush();
         }
 
+        private static readonly object _logLock = new();
+
+        public static void LogMessage(string message, bool withStackTrace = false)
+        {
+            try
+            {
+                var logDir = Path.Combine(BasicDirectories.CacheDir, "logs");
+                if (!Directory.Exists(logDir))
+                    Directory.CreateDirectory(logDir);
+
+                var file = Path.Combine(logDir, $"app-{DateTime.Now:yyyy-MM-dd}.log");
+                lock (_logLock)
+                {
+                    using var writer = new StreamWriter(file, append: true);
+                    writer.WriteLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [TID:{Environment.CurrentManagedThreadId}] {message}");
+                    if (withStackTrace)
+                    {
+                        writer.WriteLine("--- StackTrace ---");
+                        writer.WriteLine(Environment.StackTrace);
+                        writer.WriteLine("------------------");
+                    }
+                    writer.Flush();
+                }
+            }
+            catch
+            {
+                // Logging must never crash the app.
+            }
+        }
+
         public static string FindGitExecutable()
         {
             return _backend.FindGitExecutable();
