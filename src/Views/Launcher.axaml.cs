@@ -164,6 +164,7 @@ namespace SourceGit.Views
 
                 if (e is { KeyModifiers: KeyModifiers.Control, Key: Key.Q })
                 {
+                    Native.OS.LogMessage("Ctrl+Q pressed, quitting.");   // 新增
                     App.Quit(0);
                     return;
                 }
@@ -347,6 +348,7 @@ namespace SourceGit.Views
             if (!Design.IsDesignMode)
                 ViewModels.Preferences.Instance.Save();
 
+            Native.OS.LogMessage("Launcher window OnClosed, quitting.");   // 新增
             App.Quit(0);
         }
 
